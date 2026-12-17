@@ -57,6 +57,9 @@ export default function Welcome() {
                     </nav>
                 </header>
                 <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-center px-6 py-16 text-center">
+                    <div className="mb-8">
+                        <AppLogoIcon className="h-32 w-32 object-contain sm:h-40 sm:w-40" />
+                    </div>
                     <h1 className="max-w-3xl text-4xl font-extrabold tracking-tight sm:text-5xl">
                         {t('Learn algebra by solving every Baldor exercise')}
                     </h1>

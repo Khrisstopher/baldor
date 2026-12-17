@@ -1,5 +1,6 @@
 import { Head, Link, usePage } from '@inertiajs/react';
 import type { LastActivity, Progress, TopicSummary } from '@/types';
+import AppLogoIcon from '@/components/app-logo-icon';
 
 import { dashboard } from '@/routes';
 import { show } from '@/routes/topics';
@@ -48,9 +49,12 @@ export default function Dashboard({
         <>
             <Head title={t('Home')} />
             <div className="flex flex-1 flex-col gap-6 p-4 md:p-6">
-                <h1 className="text-2xl font-bold">
-                    {t('Hello')}, {auth.user.name}
-                </h1>
+                <div className="flex items-center gap-3">
+                    <AppLogoIcon className="size-18 object-contain" />
+                    <h1 className="text-2xl font-bold">
+                        {t('Hello')}, {auth.user.name}
+                    </h1>
+                </div>
 
                 {/* Bloque 1: continuar o felicitar al usuario */}
                 <section className="rounded-xl border border-border bg-card p-6 text-card-foreground">
