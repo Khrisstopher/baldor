@@ -513,3 +513,47 @@ test('the next topic is determined by position and not by id', function () {
             ->where('nextTopic.title', $topicAtPosition30->title)
         );
 });
+
+// Comprueba que la explicación del ejercicio se envía correctamente a Inertia.
+test('an exercise receives its explanation in inertia props', function () {
+    $user = User::factory()->create([
+        'email_verified_at' => now(),
+    ]);
+
+    $topic = Topic::factory()->create();
+
+    $explanation = 'La respuesta se obtiene simplificando $2x + 3x = 5x$.';
+
+    $exercise = Exercise::factory()->for($topic)->create([
+        'explanation' => $explanation,
+    ]);
+
+    $this->actingAs($user)
+        ->get(route('exercises.show', [$topic, $exercise]))
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->component('exercises/show')
+            ->where('exercise.explanation', $explanation)
+        );
+});
+
+// Comprueba que un ejercicio sin explicación puede visualizarse correctamente.
+test('an exercise without an explanation receives null in inertia props', function () {
+    $user = User::factory()->create([
+        'email_verified_at' => now(),
+    ]);
+
+    $topic = Topic::factory()->create();
+
+    $exercise = Exercise::factory()->for($topic)->create([
+        'explanation' => null,
+    ]);
+
+    $this->actingAs($user)
+        ->get(route('exercises.show', [$topic, $exercise]))
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->component('exercises/show')
+            ->where('exercise.explanation', null)
+        );
+});

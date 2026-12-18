@@ -5,6 +5,7 @@ import { store } from '@/routes/exercises/attempts';
 import { show as showExercise } from '@/routes/exercises';
 import { useState } from 'react';
 import { dashboard } from '@/routes';
+import MathContent from '@/components/math-content';
 
 type Topic = {
     title: string;
@@ -15,6 +16,7 @@ type Exercise = {
     id: number;
     position: number;
     statement: string;
+    explanation: string | null;
     options: string[];
     solved: boolean;
 };
@@ -131,7 +133,7 @@ export default function Show({
 
                 <section className="rounded-xl border border-border bg-card p-5 text-card-foreground">
                     <h2 className="text-lg font-semibold">
-                        {exercise.statement}
+                        <MathContent content={exercise.statement} />
                     </h2>
 
                     {requestError && (
@@ -176,7 +178,7 @@ export default function Show({
                                     <span className="font-medium">
                                         {String.fromCharCode(65 + index)}.
                                     </span>{' '}
-                                    {option}
+                                    <MathContent content={option} />
                                     {isCorrect && (
                                         <span
                                             role="status"
@@ -197,6 +199,19 @@ export default function Show({
                             );
                         })}
                     </div>
+
+                    {result !== null && exercise.explanation && (
+                        <div className="mt-6 rounded-lg border border-border bg-muted/40 p-4">
+                            <h3 className="mb-2 font-semibold">
+                                {t('Explanation')}
+                            </h3>
+
+                            <div className="text-sm leading-relaxed">
+                                <MathContent content={exercise.explanation} />
+                            </div>
+                        </div>
+                    )}
+
                     <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                         {previousExercise !== null && (
                             <Link

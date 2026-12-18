@@ -5,8 +5,8 @@ import { t } from '@/lib/i18n';
 
 const features = [
     {
-        title: 'All the book',
-        text: "Every exercise from Baldor's algebra in one place.",
+        title: 'A selection of exercises',
+        text: 'Explore a short selection of exercises to practice and strengthen your algebra skills.',
     },
     {
         title: 'Step by step',
@@ -61,12 +61,12 @@ export default function Welcome() {
                         <AppLogoIcon className="h-32 w-32 object-contain sm:h-40 sm:w-40" />
                     </div>
                     <h1 className="max-w-3xl text-4xl font-extrabold tracking-tight sm:text-5xl">
-                        {t('Learn algebra by solving every Baldor exercise')}
+                        {t('Learn algebra step by step with Baldor')}
                     </h1>
 
                     <p className="mt-6 max-w-2xl text-lg text-muted-foreground">
                         {t(
-                            'Practice step by step with the book exercises, organized by topic and in order of difficulty.',
+                            'Explore a selection of algebra exercises organized by topic. More exercises will be added over time.',
                         )}
                     </p>
 
