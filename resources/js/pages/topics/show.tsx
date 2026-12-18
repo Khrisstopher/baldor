@@ -1,6 +1,7 @@
 import { Head, Link } from '@inertiajs/react';
 import { t } from '@/lib/i18n';
 import { show as showExercise } from '@/routes/exercises';
+import MathContent from '@/components/math-content';
 
 type Exercise = {
     id: number;
@@ -100,7 +101,7 @@ export default function Show({ topic }: Props) {
                                 </div>
 
                                 <p className="mt-3 text-sm leading-relaxed">
-                                    {exercise.statement}
+                                    <MathContent content={exercise.statement} />
                                 </p>
                             </Link>
                         ))}

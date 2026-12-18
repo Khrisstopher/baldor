@@ -52,6 +52,7 @@ class ExerciseController extends Controller
                 'id' => $exercise->id,
                 'position' => $exercise->position,
                 'statement' => $exercise->statement,
+                'explanation' => $exercise->explanation,
                 'options' => $exercise->options,
                 'solved' => (bool) $exercise->getAttribute('solved'),
             ],
