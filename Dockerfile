@@ -1,4 +1,4 @@
-FROM php:8.5-apache-bookworm
+FROM php:8.4-apache-bookworm
 
 # Instalar extensiones PHP y Node.js 22
 RUN apt-get update && apt-get install -y --no-install-recommends \
@@ -12,7 +12,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     gnupg \
     && curl -fsSL https://deb.nodesource.com/setup_22.x | bash - \
     && apt-get install -y nodejs \
-    && docker-php-ext-install bcmath intl mbstring pdo_pgsql pgsql zip opcache \
+    && docker-php-ext-install bcmath intl mbstring pdo_pgsql pgsql zip \
+    && docker-php-ext-enable opcache \
     && a2enmod rewrite headers \
     && rm -rf /var/lib/apt/lists/*
 
