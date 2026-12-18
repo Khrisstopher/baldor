@@ -2,7 +2,7 @@
 
 Aplicación web para practicar álgebra por temas, con ejercicios de opción múltiple, explicaciones paso a paso y seguimiento del progreso del estudiante. Construida con **Laravel + React (Inertia)**. Proyecto personal de aprendizaje.
 
-![Estado](https://img.shields.io/badge/Estado-Completado-brightgreen?style=flat-square)
+![Estado](https://img.shields.io/badge/Estado-En%20producci%C3%B3n-brightgreen?style=flat-square)
 ![PHP](https://img.shields.io/badge/PHP-8.3+-777BB4?style=flat-square&logo=php&logoColor=white)
 ![Laravel](https://img.shields.io/badge/Laravel-13-FF2D20?style=flat-square&logo=laravel&logoColor=white)
 ![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)
@@ -17,7 +17,11 @@ Aplicación web para practicar álgebra por temas, con ejercicios de opción mú
 
 ## 🌐 Demo
 
-**🔗 [Ver demo en vivo](ENLACE_DE_LA_DEMO)**
+**🔗 [Visitar Baldor](https://baldor-1vor.onrender.com/)**
+
+La aplicación está desplegada en **Render** y utiliza **PostgreSQL alojado en Neon** como base de datos.
+
+> Nota: el servicio utiliza el plan gratuito de Render, por lo que puede tardar unos segundos en responder después de un periodo de inactividad.
 
 ---
 
@@ -77,10 +81,26 @@ Un ejercicio cuenta como resuelto cuando el estudiante acierta al menos una vez.
 | Estilos              | Tailwind CSS 4 · componentes Radix UI · iconos Lucide |
 | Matemáticas          | KaTeX                                                 |
 | Rutas tipadas        | Laravel Wayfinder                                     |
-| Base de datos        | PostgreSQL                                            |
+| Base de datos        | PostgreSQL (Neon)                                     |
 | Correo               | Brevo (SMTP)                                          |
 | Calidad              | Pest · Laravel Pint · PHPStan                         |
 | Integración continua | GitHub Actions                                        |
+| Contenedores         | Docker                                                |
+| Despliegue           | Render                                                |
+
+---
+
+## ☁️ Despliegue
+
+La aplicación está desplegada utilizando:
+
+- **Render:** alojamiento de la aplicación mediante Docker.
+- **Neon:** base de datos PostgreSQL administrada.
+- **GitHub:** repositorio y código fuente del proyecto.
+
+El despliegue se realiza desde la rama `main`. Render construye la imagen Docker utilizando el `Dockerfile` del repositorio.
+
+Las credenciales y variables de entorno de producción se configuran directamente en Render y no se almacenan en el repositorio.
 
 ---
 
@@ -163,7 +183,7 @@ php artisan db:seed     # datos de demostración (una sola vez)
 composer dev            # modo desarrollo
 ```
 
-Abre `http://localhost:8000` e ingresa con el usuario de demostración (`test@example.com` / `password`) o crea tu propia cuenta. Para reiniciar la base desde cero usa `php artisan migrate:fresh --seed`.
+Abre `http://localhost:8000` e ingresa con el usuario de demostración (`test@example.com` / `password`) o crea tu propia cuenta.
 
 ---
 
